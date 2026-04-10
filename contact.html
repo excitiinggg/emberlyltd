@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Emberly</title>
+  <meta name="description" content="Get in touch with Emberly about iGaming software infrastructure, demos, and partnerships.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Emberly</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#about">About</a>
+        <a href="index.html#solutions">Solutions</a>
+        <a href="index.html#why">Why Emberly</a>
+        <a href="contact.html" class="nav-cta" aria-current="page">Contact</a>
+      </nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+    <div id="nav-menu" class="nav-drawer" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html#about">About</a>
+        <a href="index.html#solutions">Solutions</a>
+        <a href="index.html#why">Why Emberly</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero contact-hero" aria-labelledby="page-heading">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <p class="page-breadcrumb fade-in"><a href="index.html">Home</a> <span>/ Contact</span></p>
+        <h1 id="page-heading" class="page-title fade-in fade-in-delay-1">Contact Us</h1>
+        <p class="page-lead fade-in fade-in-delay-2">Tell us about your platform and goals. We will get back to you shortly.</p>
+      </div>
+    </section>
+
+    <section class="contact-section section" aria-labelledby="form-heading">
+      <div class="container contact-wrap">
+        <h2 id="form-heading" class="visually-hidden">Contact form</h2>
+
+        <div
+          id="form-success"
+          class="form-status form-status--success"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Your request has been sent successfully.
+        </div>
+        <div
+          id="form-error-banner"
+          class="form-status form-status--error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        >
+          Something went wrong and we could not send your message. Please try again or email
+          <a href="mailto:contact@emberlyltd.com">contact@emberlyltd.com</a> directly.
+        </div>
+
+        <form
+          id="contact-form"
+          class="contact-form"
+          action="https://formspree.io/f/xaqlknap"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" value="New Contact Request - Emberly">
+
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              class="form-input"
+              type="text"
+              id="fullName"
+              name="fullName"
+              autocomplete="name"
+              required
+              maxlength="200"
+              placeholder="Jane Doe"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+              maxlength="320"
+              placeholder="you@company.com"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="company">Company <span class="optional">(optional)</span></label>
+            <input
+              class="form-input"
+              type="text"
+              id="company"
+              name="company"
+              autocomplete="organization"
+              maxlength="200"
+              placeholder="Your company name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="telegramWhatsapp">Telegram / WhatsApp <span class="optional">(optional)</span></label>
+            <input
+              class="form-input"
+              type="text"
+              id="telegramWhatsapp"
+              name="telegramWhatsapp"
+              autocomplete="off"
+              maxlength="120"
+              placeholder="@username or +1…"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea
+              class="form-input form-textarea"
+              id="message"
+              name="message"
+              rows="6"
+              maxlength="8000"
+              placeholder="How can we help?"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit" id="contact-submit">
+            <span class="btn-label">Send Request</span>
+            <span class="btn-sending" hidden>Sending…</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="#" data-legal-modal="privacy">Privacy Policy</a>
+        <a href="#" data-legal-modal="terms">Terms &amp; Conditions</a>
+      </div>
+      <p class="footer-brand">Emberly</p>
+      <p class="footer-copy">&copy; <span id="year"></span> Emberly. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var params = new URLSearchParams(window.location.search);
+    var messageField = document.getElementById('message');
+    var demoInterest = params.get('demo');
+    if (demoInterest && messageField && !messageField.value.trim()) {
+      messageField.value =
+        'I would like to request a demo of: ' + demoInterest + '\n\n';
+    }
+
+    var contactForm = document.getElementById('contact-form');
+    var successBanner = document.getElementById('form-success');
+    var errorBanner = document.getElementById('form-error-banner');
+    var submitBtn = document.getElementById('contact-submit');
+    var btnLabel = submitBtn && submitBtn.querySelector('.btn-label');
+    var btnSending = submitBtn && submitBtn.querySelector('.btn-sending');
+
+    function applyDemoPrefill() {
+      var d = new URLSearchParams(window.location.search).get('demo');
+      var msg = document.getElementById('message');
+      if (d && msg) {
+        msg.value = 'I would like to request a demo of: ' + d + '\n\n';
+      }
+    }
+
+    if (contactForm && submitBtn) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        successBanner.hidden = true;
+        errorBanner.hidden = true;
+
+        submitBtn.disabled = true;
+        if (btnLabel) btnLabel.hidden = true;
+        if (btnSending) btnSending.hidden = false;
+
+        var fd = new FormData(contactForm);
+        var payload = {};
+        fd.forEach(function (v, k) {
+          payload[k] = v;
+        });
+
+        fetch(contactForm.action, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        })
+          .then(function (res) {
+            return res.json().catch(function () {
+              return {};
+            }).then(function (body) {
+              return { ok: res.ok, status: res.status, body: body };
+            });
+          })
+          .then(function (result) {
+            if (result.ok) {
+              contactForm.reset();
+              applyDemoPrefill();
+              successBanner.hidden = false;
+              var smooth =
+                !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              successBanner.scrollIntoView({
+                behavior: smooth ? 'smooth' : 'auto',
+                block: 'nearest',
+              });
+            } else {
+              errorBanner.hidden = false;
+            }
+          })
+          .catch(function () {
+            errorBanner.hidden = false;
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            if (btnLabel) btnLabel.hidden = false;
+            if (btnSending) btnSending.hidden = true;
+          });
+      });
+    }
+
+    var toggle = document.querySelector('.nav-toggle');
+    var drawer = document.getElementById('nav-menu');
+    if (toggle && drawer) {
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', !open);
+        drawer.hidden = open;
+        document.body.classList.toggle('nav-open', !open);
+      });
+      drawer.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          toggle.setAttribute('aria-expanded', 'false');
+          drawer.hidden = true;
+          document.body.classList.remove('nav-open');
+        });
+      });
+    }
+  </script>
+  <script src="legal-modals.js"></script>
+</body>
+</html>
