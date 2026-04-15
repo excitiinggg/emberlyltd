@@ -15,7 +15,6 @@ The site includes a homepage, product detail pages, a contact page, and shared U
 ## File Structure
 
 - `index.html` - Main landing page
-- `payment-module.html` - Payment solution page
 - `affiliate-platform.html` - Affiliate platform page
 - `aml-anti-fraud.html` - AML and anti-fraud page
 - `analytics.html` - Analytics page
