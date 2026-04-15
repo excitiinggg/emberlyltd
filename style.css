@@ -418,6 +418,14 @@ body.nav-open .nav-toggle-bar:last-child {
   }
 }
 
+@media (min-width: 960px) {
+  .card-grid--three {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 960px;
+    margin-inline: auto;
+  }
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -1172,4 +1180,13 @@ body.legal-modal-open {
 .contact-form .btn-submit:disabled:hover {
   transform: none;
   box-shadow: 0 4px 20px rgba(107, 140, 255, 0.25);
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  margin: 6px 0;   
+  line-height: 1.4;
 }

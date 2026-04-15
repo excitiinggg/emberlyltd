@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us — Emberly</title>
-  <meta name="description" content="Get in touch with Emberly about iGaming software infrastructure, demos, and partnerships.">
+  <meta name="description" content="Get in touch with Emberly about iGaming software infrastructure, solutions, and partnerships.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -161,6 +161,7 @@
         <a href="#" data-legal-modal="terms">Terms &amp; Conditions</a>
       </div>
       <p class="footer-brand">Emberly</p>
+      <p class="footer-address">Emberly Limited Unit 1603, 16th Floor, The L. Plaza, 367 - 375 Queen's Road Central, Sheung Wan, Hong Kong</p>
       <p class="footer-copy">&copy; <span id="year"></span> Emberly. All rights reserved.</p>
     </div>
   </footer>
@@ -168,28 +169,12 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    var params = new URLSearchParams(window.location.search);
-    var messageField = document.getElementById('message');
-    var demoInterest = params.get('demo');
-    if (demoInterest && messageField && !messageField.value.trim()) {
-      messageField.value =
-        'I would like to request a demo of: ' + demoInterest + '\n\n';
-    }
-
     var contactForm = document.getElementById('contact-form');
     var successBanner = document.getElementById('form-success');
     var errorBanner = document.getElementById('form-error-banner');
     var submitBtn = document.getElementById('contact-submit');
     var btnLabel = submitBtn && submitBtn.querySelector('.btn-label');
     var btnSending = submitBtn && submitBtn.querySelector('.btn-sending');
-
-    function applyDemoPrefill() {
-      var d = new URLSearchParams(window.location.search).get('demo');
-      var msg = document.getElementById('message');
-      if (d && msg) {
-        msg.value = 'I would like to request a demo of: ' + d + '\n\n';
-      }
-    }
 
     if (contactForm && submitBtn) {
       contactForm.addEventListener('submit', function (e) {
@@ -225,7 +210,6 @@
           .then(function (result) {
             if (result.ok) {
               contactForm.reset();
-              applyDemoPrefill();
               successBanner.hidden = false;
               var smooth =
                 !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
